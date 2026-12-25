@@ -1,38 +1,99 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://ses.orbyte.az; media-src blob:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="server" content="https://ses.orbyte.az"><meta name="viewport" content="width=device-width">
-<title>Səs yazısı</title>
+<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://ses.orbyte.az; media-src blob:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="server" content="https://ses.orbyte.az"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vector Azerbaijan: səsinizi verin</title>
 <style>
-body{font:18px/1.5 system-ui,sans-serif;max-width:46rem;margin:1.5rem auto;padding:0 1rem;color:#1a1a1a;background:#fff}
-#sentence{font-size:2rem;line-height:1.35;min-height:8rem;margin:1rem 0;padding:1rem;border:1px solid #767676;border-radius:8px}
-#sentence.on{border:3px solid #b00020;padding:calc(1rem - 2px)}
-input:not([type=checkbox]){font-size:1rem;padding:.6rem;display:block;width:20rem;max-width:100%;box-sizing:border-box}
-button{font-size:1rem;padding:.7rem 1.2rem;min-height:44px;margin:0 .4rem .4rem 0}
-#record{font-weight:600}
-#note{min-height:3.2rem;border-left:6px solid #767676;padding:.4rem 1rem}
-#note.bad{border-color:#b00020}#note.good{border-color:#1b6e2e}
-progress,meter{width:100%;height:1rem}
-#text{white-space:pre-wrap}
-.small{font-size:.95rem;color:#444}
-[hidden]{display:none}
+:root{--ground:#eef1f4;--card:#fff;--ink:#17212b;--soft:#51606f;--line:#8693a0;--main:#0a5a72;--on-main:#fff;--rec:#b3261e;--good:#1c6b38;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ground:#10171d;--card:#1a242d;--ink:#ecf1f5;--soft:#a9b7c4;--line:#6d7d8c;--main:#7cc7dd;--on-main:#0b1a21;--rec:#ff9b92;--good:#86d6a0}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.0625rem/1.55 system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:1rem}
+header strong{font-size:1.05rem}
+.card{background:var(--card);border-radius:14px;padding:clamp(1.1rem,4vw,2rem)}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
+h2{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p{margin:0 0 .9rem}
+.soft{color:var(--soft)}
+.row{display:grid;grid-template-columns:1fr 8rem;gap:1rem}
+.field{margin:1rem 0 0}
+.field>label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
+fieldset{border:0;margin:1rem 0 0;padding:0}
+input[type=text],input[type=number]{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;min-height:48px}
+.choice{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:8px;padding:.6rem 1.1rem;min-height:48px;margin-right:.5rem;cursor:pointer}
+.choice:has(:checked){border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--main);flex:none}
+#text{white-space:pre-wrap;max-height:15rem;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:.9rem;font-size:.97rem}
+.check{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0;cursor:pointer}
+.check input{margin-top:.2rem}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.6rem 1.1rem;min-height:48px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--main);border-color:var(--main);color:var(--on-main);font-weight:600}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+progress{width:100%;height:.6rem;accent-color:var(--main)}
+.where{display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+#sentence{font-size:clamp(1.5rem,5.5vw,2.15rem);line-height:1.35;min-height:8.5rem;margin:1.4rem 0;display:flex;align-items:center;text-wrap:pretty}
+.level{height:.6rem;border-radius:99px;background:var(--ground);overflow:hidden}
+#level{height:100%;width:100%;background:var(--good);transform:scaleX(0);transform-origin:left}
+#level.high{background:var(--rec)}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+#record{flex:1 1 100%;min-height:64px;font-size:1.15rem}
+#record.on{background:var(--rec);border-color:var(--rec);color:var(--card)}
+#note{min-height:3.4rem;margin:0;font-weight:600}
+#note.bad{color:var(--rec)}#note.good{color:var(--good)}
+details{margin-top:1rem}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary::before{content:"+";width:1.2rem}details[open] summary::before{content:"\2212"}
+#formnote{color:var(--rec);font-weight:600;min-height:1.6rem}
+@media (max-width:26rem){.row{grid-template-columns:1fr;gap:0}.controls button{flex:1 1 40%}}
 </style></head>
 <body><main>
-<h1>Robotun səsi üçün yazı</h1>
-<p id="closed" hidden>Link düzgün deyil və ya vaxtı bitib. Linki sizə göndərən adama yazın.</p>
-<section id="agreement" hidden>
-  <p id="text"></p>
-  <label><input type="checkbox" id="adult"> Mətni oxudum, yetkinəm və bu öz səsimdir.</label>
-  <p><label>Adınız və soyadınız <input id="name" autocomplete="name" maxlength="80"></label></p>
-  <p><button id="agree" disabled>Razıyam</button></p>
+<header><strong>Vector Azerbaijan</strong><span class="soft" id="who"></span></header>
+
+<section class="card" id="closed" role="status"><p id="closednote">Açılır...</p></section>
+
+<section class="card" id="known" hidden>
+  <h1>Bu cihazda artıq yazı var</h1>
+  <p>Onu siz başlamısınızsa, qaldığınız yerdən davam edin.</p>
+  <div class="controls"><button class="main" id="same">Mənəm, davam edirəm</button><button id="new">Mən yeni adamam</button></div>
 </section>
-<section id="studio" hidden>
-  <p id="count"></p><progress id="bar" value="0"></progress>
+
+<form class="card" id="agreement" hidden novalidate>
+  <h1>Robot Azərbaycan dilində sizin səsinizlə danışsın</h1>
+  <p class="soft">Ekranda cümlə görünür, siz oxuyursunuz. İlk 10 cümlə təxminən 5 dəqiqə çəkir. İstədiyiniz vaxt dayanıb sonra davam edə bilərsiniz.</p>
+  <div class="row">
+    <div class="field"><label for="name">Ad və soyad</label><input type="text" id="name" autocomplete="name" maxlength="80"></div>
+    <div class="field"><label for="age">Yaş</label><input type="number" id="age" inputmode="numeric" min="18" max="100"></div>
+  </div>
+  <fieldset><legend>Cins</legend>
+    <label class="choice"><input type="radio" name="gender" value="female"> Qadın</label><label class="choice"><input type="radio" name="gender" value="male"> Kişi</label>
+  </fieldset>
+  <h2>Razılıq</h2>
+  <div id="text" tabindex="0"></div>
+  <label class="check"><input type="checkbox" id="adult"> <span>Mətni oxudum, razıyam. 18 yaşım tamam olub və bu, öz səsimdir.</span></label>
+  <p id="formnote" role="alert"></p>
+  <button class="main" id="agree">Yazıya başla</button>
+</form>
+
+<section class="card" id="studio" hidden>
+  <div class="where"><span id="count"></span><span class="soft" id="minutes"></span></div>
+  <progress id="bar" value="0" aria-label="Yazılmış cümlələr"></progress>
   <div id="sentence" lang="az"></div>
-  <p><label class="small">Mikrofonun səviyyəsi <meter id="level" min="0" max="1" low="0.05" high="0.85" optimum="0.4"></meter></label></p>
-  <p><button id="record">Yaz (Boşluq)</button><button id="listen">Dinlə</button>
-     <button id="back">Əvvəlki</button><button id="next">Növbəti</button></p>
+  <div class="level" aria-hidden="true"><div id="level"></div></div>
+  <div class="controls">
+    <button class="main" id="record">Yaz</button>
+    <button id="listen">Dinlə</button><button id="back">Əvvəlki</button><button id="next">Növbəti</button>
+  </div>
   <p id="note" role="status"></p>
-  <p class="small">Sakit otaq. Mikrofondan 15-20 sm. Adi, mehriban səs, hər dəfə eyni sürət. Düyməni basın,
-     yarım saniyə susun, oxuyun, yarım saniyə susun, yenidən basın.</p>
-  <p><button id="withdraw">Razılığı geri götür</button></p>
+  <details open><summary>Necə oxumalı</summary>
+    <p>Sakit otaqda oturun, telefon və ya mikrofon ağzınızdan 15-20 sm aralı olsun. "Yaz" düyməsini basın, yarım saniyə susun, cümləni adi və mehriban səslə oxuyun, yenə yarım saniyə susun və "Dayandır" düyməsini basın. Kompüterdə düymə əvəzinə Boşluq klavişini basa bilərsiniz.</p>
+  </details>
+  <details id="later"><summary>Sonra davam etmək</summary>
+    <p>Hər yazı dərhal saxlanır. Bu cihazda eyni linki açanda qaldığınız yerdən davam edəcəksiniz. Başqa cihaz üçün şəxsi linkinizi özünüzə göndərin. Onu başqasına verməyin: linki açan adam yazılarınızı dinləyə bilər.</p>
+    <p><button id="copy">Şəxsi linkimi köçür</button> <button id="other">Başqa adam yazacaq</button></p>
+  </details>
+  <details><summary>Razılığı geri götürmək</summary>
+    <p>Bundan sonra yeni yazı saxlanmır və səsinizlə yeni model öyrədilmir.</p>
+    <p><button id="withdraw">Razılığı geri götür</button></p>
+  </details>
 </section>
 </main><script src="page.js"></script></body></html>
