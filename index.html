@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://ses.orbyte.az; media-src blob:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="server" content="https://ses.orbyte.az"><meta name="viewport" content="width=device-width">
+<title>Səs yazısı</title>
+<style>
+body{font:18px/1.5 system-ui,sans-serif;max-width:46rem;margin:1.5rem auto;padding:0 1rem;color:#1a1a1a;background:#fff}
+#sentence{font-size:2rem;line-height:1.35;min-height:8rem;margin:1rem 0;padding:1rem;border:1px solid #767676;border-radius:8px}
+#sentence.on{border:3px solid #b00020;padding:calc(1rem - 2px)}
+input:not([type=checkbox]){font-size:1rem;padding:.6rem;display:block;width:20rem;max-width:100%;box-sizing:border-box}
+button{font-size:1rem;padding:.7rem 1.2rem;min-height:44px;margin:0 .4rem .4rem 0}
+#record{font-weight:600}
+#note{min-height:3.2rem;border-left:6px solid #767676;padding:.4rem 1rem}
+#note.bad{border-color:#b00020}#note.good{border-color:#1b6e2e}
+progress,meter{width:100%;height:1rem}
+#text{white-space:pre-wrap}
+.small{font-size:.95rem;color:#444}
+[hidden]{display:none}
+</style></head>
+<body><main>
+<h1>Robotun səsi üçün yazı</h1>
+<p id="closed" hidden>Link düzgün deyil və ya vaxtı bitib. Linki sizə göndərən adama yazın.</p>
+<section id="agreement" hidden>
+  <p id="text"></p>
+  <label><input type="checkbox" id="adult"> Mətni oxudum, yetkinəm və bu öz səsimdir.</label>
+  <p><label>Adınız və soyadınız <input id="name" autocomplete="name" maxlength="80"></label></p>
+  <p><button id="agree" disabled>Razıyam</button></p>
+</section>
+<section id="studio" hidden>
+  <p id="count"></p><progress id="bar" value="0"></progress>
+  <div id="sentence" lang="az"></div>
+  <p><label class="small">Mikrofonun səviyyəsi <meter id="level" min="0" max="1" low="0.05" high="0.85" optimum="0.4"></meter></label></p>
+  <p><button id="record">Yaz (Boşluq)</button><button id="listen">Dinlə</button>
+     <button id="back">Əvvəlki</button><button id="next">Növbəti</button></p>
+  <p id="note" role="status"></p>
+  <p class="small">Sakit otaq. Mikrofondan 15-20 sm. Adi, mehriban səs, hər dəfə eyni sürət. Düyməni basın,
+     yarım saniyə susun, oxuyun, yarım saniyə susun, yenidən basın.</p>
+  <p><button id="withdraw">Razılığı geri götür</button></p>
+</section>
+</main><script src="page.js"></script></body></html>
