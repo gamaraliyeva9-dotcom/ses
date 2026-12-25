@@ -20,13 +20,15 @@ const PROBLEMS = {
 const why = (state) => PROBLEMS[state.problem] || "Alınmadı. Bir az sonra yenidən cəhd edin.";
 let secret = "", joining = false, sentences = [], done = new Set(), place = 0, textHash = "", sound = null, chunks = null, busy = false;
 
-const memory = {  // a private window may refuse it; then only the personal link brings the person back
-  get(key) { try { return localStorage.getItem(key) || ""; } catch { return ""; } },
-  set(key, value) { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch { /* see above */ } },
-};
+const store = (open) => ({  // a private window may refuse it; then only the personal link brings the person back
+  get(key) { try { return open().getItem(key) || ""; } catch { return ""; } },
+  set(key, value) { try { if (value) open().setItem(key, value); else open().removeItem(key); } catch { /* see above */ } },
+});
+const tab = store(() => sessionStorage), device = store(() => localStorage);  // the device only for people who say it is theirs
+function keep(key, value, own) { tab.set(key, value); device.set(key, own ? value : ""); }
 
 function note(text, kind) { $("note").textContent = text; $("note").className = kind || ""; }
-function only(id) { for (const part of ["closed", "known", "agreement", "studio"]) $(part).hidden = part !== id; }
+function only(id) { for (const part of ["closed", "known", "mine", "agreement", "studio"]) $(part).hidden = part !== id; }
 function closed(text) { $("closednote").textContent = text; only("closed"); }
 
 async function ask(path, body, tries = 1) {
@@ -82,7 +84,7 @@ async function microphone() {
     context = new AudioContext();
     source = context.createMediaStreamSource(stream);
   }
-  await context.audioWorklet.addModule("worklet.js");
+  await context.audioWorklet.addModule("worklet.js?v=50ebac8b1258");
   const tap = new AudioWorkletNode(context, "tap", { channelCount: 1, channelCountMode: "explicit" });
   let height = 0;
   tap.port.onmessage = ({ data }) => {
@@ -189,10 +191,13 @@ $("agreement").onsubmit = async (event) => {
   try {
     const state = await ask(joining ? "/join" : "/agree", JSON.stringify(form));
     if (state.problem) { $("formnote").textContent = why(state); return; }
+    const own = $("own").checked;
     if (joining) {
-      memory.set("join", secret);
-      await enter(state.secret);
+      keep("join", secret, own);
+      keep("person", state.secret, own);
+      await enter(state.secret, true);
     } else {
+      if (secret) keep("person", secret, own);
       show(state);
       move(nextOpen(0));
     }
@@ -208,23 +213,25 @@ $("withdraw").onclick = async () => {
   const state = await ask("/withdraw", "", 3);
   if (state.problem || state.agreed !== false) { note(`Razılıq geri götürülmədi. ${why(state)}`, "bad"); return; }
   $("adult").checked = false;
+  device.set("person", "");
   show(state);
   $("formnote").textContent = "Razılıq geri götürüldü.";
 };
 
 $("copy").onclick = async () => {
+  const link = `${location.origin}${location.pathname}#${secret}`;
   try {
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(link);
     note("Link köçürüldü. Onu özünüzə göndərin.", "good");
   } catch {
-    prompt("Linki köçürün:", location.href);
+    prompt("Linki köçürün:", link);
   }
 };
 $("other").onclick = () => {
-  if (chunks || busy || !confirm("Bu cihazda başqa adam yazacaq? Davam etmək üçün əvvəlcə öz linkinizi köçürün.")) return;
-  const join = memory.get("join");
-  memory.set("person", "");
-  history.replaceState(null, "", `#${join}`);
+  if (chunks || busy || !confirm("Bu cihazdan çıxırsınız? Sonra davam etmək üçün əvvəlcə şəxsi linkinizi köçürün.")) return;
+  const join = tab.get("join") || device.get("join");
+  keep("person", "", false);
+  history.replaceState(null, "", join ? `#${join}` : location.pathname);
   location.reload();
 };
 
@@ -234,25 +241,26 @@ document.onkeydown = (event) => {
   record();
 };
 
-async function enter(link, asNew = false) {
+async function enter(link, sure = false) {  // sure: the person has said who they are
   secret = link;
   const state = await ask("/state", undefined, 3);
   if (state.problem) { closed(why(state)); return; }
   joining = Boolean(state.join);
   if (joining) {
-    const known = memory.get("join") === link ? memory.get("person") : "";
-    if (known && !asNew) {  // perhaps another person at the same computer
-      only("known");
-      $("same").onclick = () => enter(known);
-      $("new").onclick = () => enter(link, true);
+    const known = [tab, device].map((place) => place.get("join") === link && place.get("person")).find(Boolean);
+    if (known && !sure) { whoIsHere(known, () => enter(link, true)); return; }
+  } else if (link) {  // a personal link; the local page has none
+    if (!sure && link !== tab.get("person")) {  // somebody may have sent their own link, to hear what is recorded
+      $("whose").textContent = state.name ? `Bu link "${state.name}" üçündür.` : "Bu, bir adam üçün şəxsi linkdir.";
+      only("mine");
+      $("yes").onclick = () => enter(link, true);
+      $("no").onclick = () => { history.replaceState(null, "", location.pathname); closed("Yazmaq üçün sizə göndərilən linki açın."); };
       return;
     }
-  } else if (link) {  // a personal link; the local page has none
-    memory.set("person", link);
-    history.replaceState(null, "", `#${link}`);
+    tab.set("person", link);
+    if (tab.get("person") === link) history.replaceState(null, "", location.pathname);  // the link does not stay in view
   }
   $("later").hidden = !link;
-  $("other").hidden = !memory.get("join");
   sentences = state.sentences || [];
   textHash = state.text_hash;
   $("text").textContent = state.text;
@@ -262,6 +270,14 @@ async function enter(link, asNew = false) {
   move(nextOpen(0));
 }
 
+function whoIsHere(known, another) {  // perhaps another person at the same computer
+  only("known");
+  $("same").onclick = () => enter(known, true);
+  $("new").onclick = another;
+}
+
 window.onhashchange = () => location.reload();
-if (server && !location.hash && !memory.get("person")) closed("Yazmaq üçün sizə göndərilən linki açın.");
-else enter(location.hash.slice(1) || (server ? memory.get("person") : ""));
+if (location.hash.length > 1 || !server) enter(location.hash.slice(1));
+else if (tab.get("person")) enter(tab.get("person"), true);
+else if (device.get("person")) whoIsHere(device.get("person"), () => (device.get("join") ? enter(device.get("join"), true) : closed("Yazmaq üçün sizə göndərilən linki açın.")));
+else closed("Yazmaq üçün sizə göndərilən linki açın.");
