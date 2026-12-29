@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-obVazeEzcrplaoA7xc54xKLOxT6C0D712uVbHvAwMyg='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>Vector · Cümlə yoxlaması</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f3;color:#172e29;font:16px/1.48 system-ui,sans-serif;margin:0}main{max-width:550px;margin:auto;padding:20px 16px 36px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header b{font-size:21px;letter-spacing:-.6px}header span,small,footer,#saved{color:#465e57;font-size:14px}header span{border:1px solid #cddad4;padding:4px 10px;border-radius:24px}h1{font-size:18px;margin:22px 0 12px}progress{width:100%;height:10px;accent-color:#09654e;display:block;margin:8px 0 18px}article{border-radius:20px;background:white;border:1px solid #dce5df;padding:18px}h2{font-size:clamp(24px,6vw,32px);line-height:1.25;min-height:2.5em;overflow-wrap:anywhere;margin:8px 0 18px;letter-spacing:-.6px}button,textarea{font:inherit;border-radius:12px;border:1px solid #bbcfc5;background:white;color:inherit;padding:12px;width:100%}button{min-height:48px;cursor:pointer;font-weight:600}button:disabled{opacity:.53;cursor:default}button:focus-visible,textarea:focus-visible,h2:focus-visible{outline:3px solid #255ec5;outline-offset:2px}.choice{text-align:left;margin:4px 0}.choice[aria-pressed=true]{background:#e1f4ea;border-color:#09654e;color:#07563e;box-shadow:inset 0 0 0 1px #09654e}.choice[aria-pressed=true]:after{content:'✓';float:right}label{display:block;margin-top:10px}textarea{resize:vertical;display:block;margin:6px 0}nav{margin-top:16px}#next{background:#09654e;color:white;border-color:#09654e}#saved{margin:10px 0;text-align:center}#warning:not(:empty){background:#ffedd4;padding:12px;color:#742800;margin-bottom:10px;border-radius:10px}footer p{margin:10px 0}#export{margin-top:4px}details{margin-top:16px}summary{cursor:pointer} [hidden]{display:none!important}
+</style></head><body><main>
+<header><b>Vector</b><span>Mətn yoxlaması</span></header>
+<h1>Cümlə azərbaycanca təbii səslənir?</h1>
+<div class="line"><strong id="position"></strong><small id="count" aria-live="polite"></small></div>
+<progress id="bar" max="100" value="0" aria-label="Rəy verilmiş cümlələr"></progress>
+<div id="warning" role="alert"></div><button id="retry" hidden>Yenidən saxla</button>
+<noscript>Səhifədən istifadə üçün JavaScript aktiv olmalıdır.</noscript>
+<article><small id="code"></small><h2 id="phrase" tabindex="-1"></h2>
+<div role="group" aria-label="Rəyiniz">
+<button id="PASS" class="choice">Uyğundur</button>
+<button id="FAIL" class="choice">Düzəliş lazımdır</button>
+<button id="HOLD" class="choice">Əmin deyiləm</button></div>
+<div id="editor" hidden><label for="note">Nəyi dəyişmək lazımdır? (vacib)</label>
+<textarea id="note" rows="2" maxlength="500" autocomplete="off" spellcheck="false" placeholder="Yalnız düzəlişi yazın"></textarea><small>Şəxsi məlumat yazmayın.</small></div>
+<nav><button id="back">← Əvvəlki</button><button id="next">Növbəti →</button></nav></article>
+<p id="saved" role="status"></p>
+<button id="export">JSON faylını endir</button>
+<footer><p>Faylı endirib koordinatora özünüz göndərin. Bu səhifə səs yazmır. Verdiyiniz rəy yekun təsdiq sayılmır.</p>
+<details><summary>Fasilədən sonra necə davam edim?</summary><p>Eyni cihazda, eyni brauzer profilində bu səhifəni açın. İki rəyçi ayrı cihaz və ya ayrı brauzer profili istifadə etməlidir. Eyni profilin iki pəncərəsi ayrı sessiya sayılmır.</p><p>Brauzer yaddaşını təmizləsəniz, rəylər itə bilər. Fasilədən əvvəl aralıq faylı endirin. Fayl avtomatik bərpa üçün deyil.</p></details></footer>
+</main><script>'use strict';
+const pin='2d4e19019ae5f74c2b1e648d3a00e360fd6fd8bde3a46bc1f50cfc9eba52b333',rows=[{"id": "v00001", "text": "Salam.", "sha256": "2c873c860c7bae67fe29dbfa92f903a25a7f23fe3b89d86b8a36938bffb98495"}, {"id": "v00002", "text": "Sabahın xeyir.", "sha256": "a68b3616d243c5c422a0c8bfc99983778200e1f6704169d86e291e551caedf2c"}, {"id": "v00003", "text": "Axşamın xeyir.", "sha256": "c12c1aaae4389ee4a0accb0fc9d9128c1c36dc43bd5eb8ab5d03f6754fb92b42"}, {"id": "v00004", "text": "Necəsən?", "sha256": "a2bff06502aead0d43d9d967a46ac0d299c6d8492cbe7ae4900594d6e9819fc8"}, {"id": "v00005", "text": "Yaxşıyam.", "sha256": "9b3063a7efe6888e73c55776a88ac805a10405b2726499985e47ed8981917330"}, {"id": "v00006", "text": "Çox sağ ol.", "sha256": "9fa931b5d19eae98e200a34c99da18b8bab39523a2cdb974a02af2872dd57858"}, {"id": "v00007", "text": "Buyur.", "sha256": "d6d753585c4983e13fcf297ab1689c416df6098a8ec8d188edc63b65ca169296"}, {"id": "v00008", "text": "Hə.", "sha256": "ffe3eed6076b2828499683fc22564e20746d9b54ccc3c635471f13637b649658"}, {"id": "v00009", "text": "Bəli.", "sha256": "62a2047225d15af46da289e27f7a2979852506b1a2ca09ec7f0591e1e655af79"}, {"id": "v00010", "text": "Xeyr.", "sha256": "3b56bf81d086ea6fd31665016dfe66023e178ae5b9502bcecb7f22e3e98a927c"}, {"id": "v00011", "text": "Yox.", "sha256": "b285b20e776793b9ac27499120eae35e6a33c07879fc4e8f0869590a160d6410"}, {"id": "v00012", "text": "Oldu.", "sha256": "92c8b3bdc4ca32eaf6962e230a4a67ee817bdc304d449b728b9ff5321e625d37"}, {"id": "v00013", "text": "Əlbəttə.", "sha256": "5b824d8725233b81db11301fd6cab95a9505675638758de72162ee7ad71f49de"}, {"id": "v00014", "text": "Bilmirəm.", "sha256": "8a9ced18222a9ad893642c8f5ff0cbcbfc9162c3503a1df226d0ebf749ce377a"}, {"id": "v00015", "text": "Bilirəm.", "sha256": "e9c3023459d71b861187c189a47332f7fb8c64eeb1be913dee59bc1ebb7c1ed0"}, {"id": "v00016", "text": "Başa düşdüm.", "sha256": "34965881de15bf3402bb20102890034a8efd15a6e31c288e1c1d8bf03a8b6e93"}, {"id": "v00017", "text": "Başa düşmədim.", "sha256": "f381240a2de47fc65780a226a6c16992177d95fc52da5963c976219a9b9c66a1"}, {"id": "v00018", "text": "Bir də de.", "sha256": "9c8a2c881b0985f5aa6084050b11d3fd02c48ffab553ba71a72e9ec46420026f"}, {"id": "v00019", "text": "Yenə izah elə.", "sha256": "76b49af0515b8b7a1d795c51acfae4a2ffbf7ab5c2fd1568c6d580eda6df9b8c"}, {"id": "v00020", "text": "Mənə kömək et.", "sha256": "353b60d210e012a40232e5e5a8885e8ff1a5e28b528ca99bd0b00673ad74e54c"}, {"id": "v00021", "text": "Bir az gözlə.", "sha256": "83e028f352fbf0f8f4490700ea3bd704d5bd3364d896d5c5a3587a7fb5496be9"}, {"id": "v00022", "text": "Tələsmə.", "sha256": "1595f870cf00710a870a7fbdebfaca03ddace3dfa31484ac3a4bd99fa1ca9f02"}, {"id": "v00023", "text": "Hazıram.", "sha256": "6cf531fcb5e80b2481ced54c4c47d740be6e4eb6085395e7f8bcebd1ff0afe3b"}, {"id": "v00024", "text": "Hazır deyiləm.", "sha256": "5491b755e975a0d41fa6d29ffdea5f9a70e2da3ebb042b9b3b4f68f7719ef614"}, {"id": "v00025", "text": "Davam edək.", "sha256": "46315c7479195a01ff10c25bed69e6e5e44e75a36a7809d6e6f3bfa862e31b1f"}, {"id": "v00026", "text": "Dayan.", "sha256": "c6b37392fc434c7a15b050e7260bf2657ac4e9a1cffd829c884b6d81c4a15976"}, {"id": "v00027", "text": "İndi başlayaq.", "sha256": "b9be1ed071d6936d72d3b5886575285ad551b18dc2c375a499a4a108c95f86ca"}, {"id": "v00028", "text": "Sonra danışarıq.", "sha256": "7b3caea96b3b596c02d5d86a038c4503ca737193a379236aa453c9a172954526"}, {"id": "v00029", "text": "Nə oldu?", "sha256": "7f7564b9dbdc5facd7ab29ab47fbdcb12fd5e409707e04b77bbf5fd483c172b7"}, {"id": "v00030", "text": "Nə üçün?", "sha256": "a0064194ef192d98c5d7038a31f258da70b3b58f000f4c740644a2230a557aa1"}, {"id": "v00031", "text": "Niyə belə oldu?", "sha256": "cae0da2e5236c4e10e77e328920b89e85eb9975a9e340e29f446ffed139376c7"}, {"id": "v00032", "text": "Necə edim?", "sha256": "426f14692e23175d25a240c83cece8050ca4395b9838aee2c13cf60d20583375"}, {"id": "v00033", "text": "Bu nədir?", "sha256": "27479137d57f1c52cd85d5e7e708b80d837273be7c99a04aa0a6d2eb357def81"}, {"id": "v00034", "text": "O nə deməkdir?", "sha256": "86825732d6c23ddfbf2ce9ee7c561061e304cf21e7e809cde325dd1af44affbe"}, {"id": "v00035", "text": "Hansı daha yaxşıdır?", "sha256": "faedc02a7318df3a3cedbc111988915e24606aed66d6143c41089918d4e8f7a0"}, {"id": "v00036", "text": "Haradan başlayım?", "sha256": "2188c153bfbc86dbc38d920f09801c8ee170c45f776026d75f1a293d5577f5f1"}, {"id": "v00037", "text": "Hara gedirsən?", "sha256": "1aeec7a8a28abd70d637bc10402f6a7f1ef5ce7d42912bb9c78640e681210378"}, {"id": "v00038", "text": "Nə vaxt gələcəksən?", "sha256": "b69a810af715fd3a61f1f26528c3df1d8dbf6e7d723ec3811e61552df7e42de7"}, {"id": "v00039", "text": "Kim gəldi?", "sha256": "010878303bcb90b57c54582ec7031fb016b3021690f9c50633de5dfe97eb5565"}, {"id": "v00040", "text": "Mən də gəlirəm.", "sha256": "df27c515be7f8e37da08dec64a5d6b8adeba241e60bf9ee45704131b89d82da5"}, {"id": "v00041", "text": "Sən də gəl.", "sha256": "9e7e14771bc8153d4045eb0398e4afc6820f02de6d195bcce48f79dc0dd1bbd7"}, {"id": "v00042", "text": "Buraya bax.", "sha256": "3ed4595de62701040c9adcd21d3521e20f9f56a84b5756684adc8f020fd4db9b"}, {"id": "v00043", "text": "Ora getmə.", "sha256": "98a56d51bb6f28ad35f9c4cd016035736753339af7020634a3b473f3412de4c5"}, {"id": "v00044", "text": "Bunu göstər.", "sha256": "250870c3dc554ede2eec8e99440fc8d7f98a04cbcf7d2d7696e3097153135094"}, {"id": "v00045", "text": "Bunu ver.", "sha256": "2e3e6b09268eb69cbdb4c796a8c9533ad28e2d2b3f718663b03e9100bb2150a8"}, {"id": "v00046", "text": "Mən istəyirəm.", "sha256": "0714de9361833ed9e81ad4aa606eb8f72429825e194467e5e3fc01b352579d6a"}, {"id": "v00047", "text": "Mən istəmirəm.", "sha256": "d62f4922a40176fb7c3dddd59b45546d855d6fb284a7fd8758d64b97237bfeeb"}, {"id": "v00048", "text": "Bir az su istəyirəm.", "sha256": "079d5cdef502fa1a625a1d009be96b627c03a4ffdeae0d095a788857d872dfb1"}, {"id": "v00049", "text": "Səsin gəlmir.", "sha256": "22393f962560c091844d660639a89057d6e19d96b070b1ba45eb34d8b784545e"}, {"id": "v00050", "text": "Səni eşidirəm.", "sha256": "1a4839b510cb88cfdb0221a905c50e100db41c61e7a37ba8bc5b49376aa94113"}, {"id": "v00051", "text": "Daha yavaş danış.", "sha256": "8a55678dd5420ef3d810c1eb05f67785a0de41921d21837cccb47d37edd75021"}, {"id": "v00052", "text": "Bir az ucadan danış.", "sha256": "68aa1d03670bc12265bc1d0ac7f73cffd0e1f254d23738acbc44250b42cbd61a"}, {"id": "v00053", "text": "Burada nə yazılıb?", "sha256": "86da1a76d4f6f7426cb35623ac0040b290636921275c9cef6bba7cd9164f6fde"}, {"id": "v00054", "text": "Bu sözü necə deyirlər?", "sha256": "9cf2665bd87c27818dfcbe81b8af3e49f4aa1dba6ff3fd469bf4b9259cb98ff5"}, {"id": "v00055", "text": "Mən bunu oxudum.", "sha256": "ebe77f04ba1fadc1e3d4967c47f7a6a357458ba165b3fbbfb2f467675dde445b"}, {"id": "v00056", "text": "Mən səhv etdim.", "sha256": "7394e04c9988558e5084bb9490e21904b6d4f683974b10149864d3e9aeaffb91"}, {"id": "v00057", "text": "Düz deyirəm?", "sha256": "9ad540e2c9dca24bb921d5ff8c83732ab3395e5f3c591dec4cd85be91a364e38"}, {"id": "v00058", "text": "Məncə, belədir.", "sha256": "04c51f9b7b771c13785152694333456ede112683ca6d22fed6066d1c34326c91"}, {"id": "v00059", "text": "Mən razıyam.", "sha256": "9558551282b1857e835062a6c216f661f8249ef305e867fde3295cb9d07b6edb"}, {"id": "v00060", "text": "Razı deyiləm.", "sha256": "39df12a5cf827309e3d19f517f22e2da602c80a7eb0d92fce6929aa86aeedce6"}, {"id": "v00061", "text": "Bir də yoxlayaq.", "sha256": "8c3a8e036db7af441a5da9cb65c653dec6452d742ecd8d7cf231225cee9d5bdb"}, {"id": "v00062", "text": "Mən bunu bacararam.", "sha256": "b5accefe1e944177469a4e3975f55d51c89952e8df33b16677f2a26b603f738f"}, {"id": "v00063", "text": "Köməyə ehtiyacım var.", "sha256": "6e80044323ac15642029a3e7695b3df2b4fddf1783de391c9c91aa60f1897b44"}, {"id": "v00064", "text": "Bu çox asandır.", "sha256": "231faa8ec13a3c5c107d064f41afec91cc99d8800c2ea6b3aefbdab4186f7f31"}, {"id": "v00065", "text": "Bu mənə çətindir.", "sha256": "2c503d6a8686bcb9672049ec6e65eed3c95e4cc026a6e1048e367d6d43758514"}, {"id": "v00066", "text": "Mən bir az fikirləşim.", "sha256": "a31972eecbcc9e17c5e8fafc264d15b93a8d6f4b852dbd678fbe8b21f16935a0"}, {"id": "v00067", "text": "Gəl birlikdə edək.", "sha256": "a56952e86598fa98d9b158c845667d764b4b480d495e5c9addad26361500b074"}, {"id": "v00068", "text": "Mən özüm edəcəyəm.", "sha256": "5978011ea9e7acc4b9b6f9edf8e64ac420d8205d5ecd09255aa2f45c8998c1cc"}, {"id": "v00069", "text": "Mən artıq bitirdim.", "sha256": "e6c26a3d69c83248422cfa25e16678282cf3488eb898983251dc4673e05d5b41"}, {"id": "v00070", "text": "Hələ başlamamışam.", "sha256": "8e2b34591d7246f1c2da6f37cc98013be103be097b0a2ffb3c44861fad990dc7"}, {"id": "v00071", "text": "Sualım var.", "sha256": "94fdb8711e1cd81cacf9607a0254a36d83901dcdb70bb2d051d8675a0175da6b"}, {"id": "v00072", "text": "Mənim cavabım hazırdır.", "sha256": "dbfcd674a3137db8353f5c4200bf5e232eeae90d55de2792a3eb7d25beaa01ff"}, {"id": "v00073", "text": "Başqa nümunə ver.", "sha256": "14f9ccd3db8f8cba376ff7eb5b56721966feaf96bd2adf6dec7c0813c0faab1d"}, {"id": "v00074", "text": "Bu addımı başa düşmədim.", "sha256": "1d488780da3ce9d2daab2ec03d646260da5dc22fb47b0cc38c1f2ff42fde0d52"}, {"id": "v00075", "text": "Əvvəl nə etməliyəm?", "sha256": "ac53861482cc051772aab2dff4fab611e9bedb1c465fce308d9cd97fadee9bea"}, {"id": "v00076", "text": "Sonra nə edirik?", "sha256": "707465c1fdf46177e6c083fb537bece4839cd4324be17ee15781bb5fbd94f1f7"}, {"id": "v00077", "text": "Cavabı yoxla.", "sha256": "e78ea24ad8c598e4dc57fe7660efbc2a5487ada90f0a9e0bbc52a1331cf9ff9e"}, {"id": "v00078", "text": "Mən başqa cür tapdım.", "sha256": "c455bdecf32ed855a5791281cb917dbe8dd4ddee8f38036c916aa3ad8bd1aa75"}, {"id": "v00079", "text": "Bir də cəhd edim.", "sha256": "cf52e3076a5b566b355505368cd051310f2d766e2ca35dff0329a482f8dd31f1"}, {"id": "v00080", "text": "Məncə, səhv var.", "sha256": "ab1e3080608c359ca7971a9b29c1f160ad0695f38fecd4246bc312c7b8cb14d8"}, {"id": "v00081", "text": "Sən nə düşünürsən?", "sha256": "e4e0aedfbcd21cc7438f1de6b091239beaecf881e0787339b653266af9685a92"}, {"id": "v00082", "text": "Bir az fasilə verək.", "sha256": "c0d702f809ace40d220d675376fa758b461956fac046fa4f9b82de9ee0799925"}, {"id": "v00083", "text": "Yoruldum.", "sha256": "9256302312045a18cb6355da5eac5827c876c9e6dd8f588abf91974ac30959ac"}, {"id": "v00084", "text": "Çox maraqlıdır.", "sha256": "d5061bad767d80ef1567bcaa09a5854007ce76b06ba140efb655c0d2e0841efb"}, {"id": "v00085", "text": "Bu məni sevindirdi.", "sha256": "93521e90a73a67455b867313b951e819fd0c4870b1de386dfa8ec954345eb304"}, {"id": "v00086", "text": "Narahat olma.", "sha256": "364d9c930d390d0e07947e09ff52514413356095a43f8f7a056647ab91849c59"}, {"id": "v00087", "text": "Nə gözəl!", "sha256": "090889fc01661fb452cbda42ca3fd7751247c04863f19150970afc674ab0d261"}, {"id": "v00088", "text": "Mən bunu bəyəndim.", "sha256": "35eccc32137f9c7857f6f1ec9398c2b3142fe873cfa9963902ff9df96773c1a6"}, {"id": "v00089", "text": "Mən bunu bəyənmədim.", "sha256": "e99e7b76d1d439d3597dabf759f259d5708d1e937cda7867d9d2c1108462fabc"}, {"id": "v00090", "text": "Mən unutmuşam.", "sha256": "57d988a7b3562c2aa02a519cf5657362e4aa1ae0bc48490fbc33c5bc2351a1cd"}, {"id": "v00091", "text": "Yadıma düşdü.", "sha256": "d0856dd6763ed7b0aa56158ed1c2ed4a8c8fafd2edbd8faf88a6cbd6e275a5ed"}, {"id": "v00092", "text": "Mənə xatırlat.", "sha256": "5ccd5269e8d47ff3d8b4faeba5fb594180555bc7f45f550581ac5cb39d39d8a7"}, {"id": "v00093", "text": "Birlikdə öyrənək.", "sha256": "bb1585371856224cfb9ee4dacff22d86edad278b25c6623df5437ed98f01efe8"}, {"id": "v00094", "text": "Bu dəfə alındı.", "sha256": "050e74a93591f5a21ee861a0ab8acd244a081266af4658b13e138ad6bba3c40c"}, {"id": "v00095", "text": "Mən yenidən sınayacağam.", "sha256": "d9ea241b911b55df441ea0101b100fb0a097b723ff57b6a6034c4021e8f94a04"}, {"id": "v00096", "text": "İcazə ver mən danışım.", "sha256": "3a1f4afe8d5ed54257ee806edb85f2d88b4ae656ef7a5e9fe58ee2a7953cd01e"}, {"id": "v00097", "text": "Sənə bir şey deyəcəyəm.", "sha256": "7736b2ef4643c2f8857526a8daac263542cd572baffc0d297a5f3fe8c9f56821"}, {"id": "v00098", "text": "Bu gün nə öyrəndik?", "sha256": "4b18557a6e434337dfdd155d342dd540342b632f34039db9f87a6ddc5b5fac2e"}, {"id": "v00099", "text": "Sabah davam edək.", "sha256": "0445761e85189749771c66fd9872abd4eef27663e504666d916936e908124a59"}, {"id": "v00100", "text": "Görüşənədək.", "sha256": "a7cd22b6ea37372ed4a0d56787a8dc930d97765f23ffde5d6e4d904aad976501"}],key='vector.review.1.'+pin;
+const $=id=>document.getElementById(id), options=['PASS','FAIL','HOLD'];
+const complete=r=>options.includes(r.decision)&&(r.decision!=='FAIL'||!!r.note.trim());
+function validate(s){
+ if(!s||s.version!==1||s.csv_sha256!==pin||!/^([a-f0-9]{32})$/.test(s.session)||!Number.isInteger(s.index)||!rows[s.index]||!Array.isArray(s.items)||s.items.length!==100)throw Error();
+ s.items.forEach((r,i)=>{
+  if(r.id!==rows[i].id||r.sha256!==rows[i].sha256||![null,...options].includes(r.decision)||typeof r.note!=='string'||r.note.length>500||Object.keys(r).sort().join()!=='decision,id,note,sha256')throw Error();
+ });
+ return s;
+}
+function fresh(){
+ return {version:1,csv_sha256:pin,session:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),index:0,items:rows.map(({id,sha256})=>({id,sha256,decision:null,note:''}))};
+}
+let state=fresh(),last=null,locked=false,stored=false;
+function lock(){
+ locked=true;stored=false;
+ $('warning').textContent='Yaddaşdakı məlumat dəyişib və ya uyğun deyil. Üzərinə yazılmadı. Cari rəyləriniz varsa, faylı endirin. Sonra başqa brauzer profilindən istifadə edin.';
+}
+try{
+ last=localStorage.getItem(key);
+ if(last!==null){try{state=validate(JSON.parse(last));stored=true}catch{lock()}}
+}catch{}
+function save(){
+ stored=false;
+ if(locked)return;
+ try{
+  if(localStorage.getItem(key)!==last)return lock();
+  const value=JSON.stringify(validate(state));
+  localStorage.setItem(key,value);
+  last=value;
+  if(localStorage.getItem(key)!==value)throw Error();
+  stored=true;$('warning').textContent='';
+ }catch{
+  $('warning').textContent='Bu dəyişiklik cihazda saxlanmadı. Səhifəni bağlamadan yenidən saxlayın və ya JSON faylını endirin.';
+ }
+}
+function view(){
+ const i=state.index,r=state.items[i],n=state.items.filter(complete).length;
+ $('position').textContent=(i+1)+' / 100';
+ $('count').textContent=n+' rəy';$('bar').value=n;
+ $('code').textContent=r.id;$('phrase').textContent=rows[i].text;
+ for(const k of options){$(k).setAttribute('aria-pressed',String(r.decision===k));$(k).disabled=locked}
+ $('editor').hidden=r.decision!=='FAIL';$('note').required=!$('editor').hidden;$('note').disabled=locked;
+ if($('note').value!==r.note)$('note').value=r.note;
+ $('note').setAttribute('aria-invalid',String(r.decision==='FAIL'&&!complete(r)));
+ $('back').disabled=locked||!i;
+ $('next').disabled=locked||!complete(r)||(i===99&&n===100);
+ $('next').textContent=i!==99?'Növbəti →':n===100?'Bitdi':'Boş rəyə keç';
+ $('saved').textContent=stored?'Bu cihazda saxlanılıb.':'Cihazda saxlanma təsdiqlənməyib.';
+ $('retry').hidden=stored||locked;
+ $('export').textContent=n===100?'100 rəyi endir · JSON':'Aralıq faylı endir · JSON';
+ $('export').disabled=locked&&!state.items.some(x=>x.decision!==null||x.note);
+}
+function change(){save();view()}
+function go(i){if(!locked&&rows[i]){state.index=i;change();$('phrase').focus()}}
+for(const k of options)$(k).onclick=()=>{
+ if(locked)return;
+ state.items[state.index].decision=k;change();
+ if(k==='FAIL')$('note').focus();
+};
+$('note').oninput=()=>{if(!locked){state.items[state.index].note=$('note').value;change()}};
+$('back').onclick=()=>go(state.index-1);
+$('next').onclick=()=>{if(complete(state.items[state.index]))go(state.index===99?state.items.findIndex(r=>!complete(r)):state.index+1)};
+$('retry').onclick=change;
+function report(){
+ validate(state);
+ const reviewed=state.items.filter(complete).map(r=>({...r,note:r.decision==='FAIL'?r.note.trim():''}));
+ const counts=Object.fromEntries(options.map(k=>[k,reviewed.filter(r=>r.decision===k).length]));
+ return {schema:'vector.text-review.v1',csv_sha256:pin,session:state.session,exported_at:new Date().toISOString(),
+  status:reviewed.length===100?'COMPLETE':'PARTIAL',total:100,reviewed:reviewed.length,counts,decisions:reviewed,
+  pending:state.items.filter(r=>!complete(r)).map(r=>({id:r.id,sha256:r.sha256,draft:r.decision==='FAIL'?r.note:''}))};
+}
+$('export').onclick=()=>{
+ const data=report(),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='Vector-'+state.session.slice(0,12)+'-'+data.status+'-'+data.reviewed+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&e.newValue!==last){lock();view()}});
+if(last===null&&!locked)save();
+view();
+</script></body></html>
