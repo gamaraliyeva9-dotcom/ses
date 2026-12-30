@@ -9,6 +9,7 @@ const PROBLEMS = {
   no_name: "Adınızı və soyadınızı hərflərlə yazın.", no_age: "Yaşınızı rəqəmlə yazın.",
   under_age: "Yalnız 18 yaşı tamam olanlar yaza bilər.",
   not_on_list: "Bu məlumatla davam etmək alınmadı. Yazılışı yoxlayın. Yenə alınmasa və ya başqa cihazda başlamısınızsa, linki göndərən adama yazın.",
+  full: "Bütün yerlər tutulub. Linki göndərən adama yazın.",
   slow_down: "Çox cəhd edildi. 10 dəqiqə sonra yenidən yoxlayın.",
   bad_link: "Yazmaq artıq mümkün deyil. Linki göndərən adama yazın.", not_agreed: "Yazmaq artıq mümkün deyil. Linki göndərən adama yazın.",
   not_wav: "Yazı alınmadı. Yenidən oxuyun.", wrong_format: "Mikrofonun formatı uyğun deyil. Başqa mikrofon seçin.",
@@ -88,6 +89,13 @@ const letters = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-
 
 /** The secret of one person on this device. It comes from a random number that never leaves the device and the name,
  *  so the same person gets the same one again, the next person on a shared device another, and no name is stored. */
+/** The code of the readers' common link. It is after "#", which a browser sends to nobody; the device keeps it for the bare address. */
+function code() {
+  const here = location.hash.slice(1);
+  if (here) device.set("code", here);
+  return here || device.get("code");
+}
+
 async function secretOf(name, surname) {
   let seed = device.get("seed") || tab.get("seed") || seedHere;
   if (!seed) seed = letters(crypto.getRandomValues(new Uint8Array(24)));
@@ -430,7 +438,7 @@ $("start").onsubmit = async (event) => {
   $("go").disabled = true;
   try {
     secret = await secretOf(name, surname);
-    const state = await ask("/start", JSON.stringify({ name, surname, age: Number(age) }), 3);
+    const state = await ask("/start", JSON.stringify({ name, surname, age: Number(age), code: code() }), 3);
     busy = false;
     if (state.problem) {
       secret = "";
@@ -459,7 +467,11 @@ $("leave").onclick = () => {
 $("withdraw").onclick = async () => {
   if (busy || chunks || !confirm("Razılığınız geri götürülsün? Bundan sonra yazı qəbul edilməyəcək.")) return;
   const state = await ask("/withdraw", "", 3);
-  if (state.problem && state.problem !== "bad_link") { note(`Razılıq geri götürülmədi. ${why(state)}`, "bad"); return; }
+  if (state.problem === "bad_link") {  // perhaps the person goes on with another phone: this one can close nothing
+    note("Bu telefondan razılığı geri götürmək alınmadı. Linki göndərən adama yazın.", "bad");
+    return;
+  }
+  if (state.problem) { note(`Razılıq geri götürülmədi. ${why(state)}`, "bad"); return; }
   leave();
 };
 
