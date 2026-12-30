@@ -1,0 +1,1 @@
+class VectorPCM extends AudioWorkletProcessor {process(inputs){const ch=inputs[0]?.[0];if(ch?.length)this.port.postMessage(ch.slice().buffer);return true}}registerProcessor("vector-pcm",VectorPCM);
