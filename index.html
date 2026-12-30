@@ -1,107 +1,78 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://ses.orbyte.az; media-src blob:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="server" content="https://ses.orbyte.az"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vector Azerbaijan: səsinizi verin</title>
+<html lang="az"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://ses.orbyte.az; media-src blob:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="server" content="https://ses.orbyte.az"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vector: səsinizi verin</title>
 <style>
-:root{--ground:#eef1f4;--card:#fff;--ink:#17212b;--soft:#51606f;--line:#8693a0;--main:#0a5a72;--on-main:#fff;--rec:#b3261e;--good:#1c6b38;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--ground:#10171d;--card:#1a242d;--ink:#ecf1f5;--soft:#a9b7c4;--line:#6d7d8c;--main:#7cc7dd;--on-main:#0b1a21;--rec:#ff9b92;--good:#86d6a0}}
+:root{--ground:#f3f6f5;--card:#fff;--ink:#12211f;--soft:#50625f;--line:#7f918d;--main:#0b6354;--on-main:#fff;--rec:#b3261e;--good:#176a3a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ground:#0d1614;--card:#16221f;--ink:#edf4f2;--soft:#a5b8b3;--line:#6b7f7a;--main:#6fd3bd;--on-main:#06211b;--rec:#ff9b92;--good:#86d6a0}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--ground);color:var(--ink);font:1.0625rem/1.55 system-ui,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:1rem}
-header strong{font-size:1.05rem}
-.card{background:var(--card);border-radius:14px;padding:clamp(1.1rem,4vw,2rem)}
-h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
-h2{font-size:1.1rem;margin:1.6rem 0 .5rem}
-p{margin:0 0 .9rem}
-.soft{color:var(--soft)}
-.row{display:grid;grid-template-columns:1fr 8rem;gap:1rem}
-.field{margin:1rem 0 0}
-.field>label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
-fieldset{border:0;margin:1rem 0 0;padding:0}
-input[type=text],input[type=number]{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;min-height:48px}
-.choice{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:8px;padding:.6rem 1.1rem;min-height:48px;margin-right:.5rem;cursor:pointer}
-.choice:has(:checked){border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
-input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--main);flex:none}
-#text{white-space:pre-wrap;max-height:15rem;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:.9rem;font-size:.97rem}
-.check{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0;cursor:pointer}
-.check input{margin-top:.2rem}
-button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.6rem 1.1rem;min-height:48px;cursor:pointer}
-button:disabled{opacity:.5;cursor:default}
-button.main{background:var(--main);border-color:var(--main);color:var(--on-main);font-weight:600}
-:focus-visible{outline:3px solid var(--main);outline-offset:2px}
-progress{width:100%;height:.6rem;accent-color:var(--main)}
-.where{display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
-#sentence{font-size:clamp(1.5rem,5.5vw,2.15rem);line-height:1.35;min-height:8.5rem;margin:1.4rem 0;display:flex;align-items:center;text-wrap:pretty}
-.level{height:.6rem;border-radius:99px;background:var(--ground);overflow:hidden}
-#level{height:100%;width:100%;background:var(--good);transform:scaleX(0);transform-origin:left}
-#level.high{background:var(--rec)}
-.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
-#record{flex:1 1 100%;min-height:64px;font-size:1.15rem}
-#record.on{background:var(--rec);border-color:var(--rec);color:var(--card)}
-#note{min-height:3.4rem;margin:0;font-weight:600}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.0625rem/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:1rem max(1.25rem,env(safe-area-inset-left)) calc(1.25rem + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.head{display:flex;justify-content:space-between;gap:1rem}#who{color:var(--soft);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.brand{font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,8vw,2.4rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.75rem;text-wrap:balance}
+#start{margin:auto 0;padding:1.5rem 0}
+label{display:block;font-weight:600;margin:0 0 .35rem}
+input{display:block;width:100%;min-height:56px;margin:0 0 1.1rem;padding:0 1rem;font-size:1.125rem;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
+input[aria-invalid=true]{border-color:var(--rec)}
+#age{width:8rem}
+#go{width:100%;min-height:60px;border:0;border-radius:12px;background:var(--main);color:var(--on-main);font-size:1.2rem;font-weight:700}
+#problem{color:var(--rec);font-weight:600;margin:0 0 .9rem}
+#problem:empty{margin:0}
+#studio{flex:1;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:1rem;font-variant-numeric:tabular-nums}
+.top strong{font-size:1.125rem}
+progress{flex:1;height:.5rem;accent-color:var(--main)}
+.plain{background:none;border:0;min-height:48px;padding:0 .6rem;font-weight:600;color:var(--main);border-radius:10px}
+#whole,#kind,#clock{margin:0;color:var(--soft);font-weight:600}#whole{font-size:.9rem;min-height:1.4rem}#kind{padding-top:.9rem}
+#clock{text-align:center;font-size:1.5rem;min-height:2.3rem;font-variant-numeric:tabular-nums}
+#sentence{flex:1;display:flex;align-items:center;margin:0;padding:1.25rem 0;font-size:clamp(1.6rem,7vw,2.3rem);font-weight:600;line-height:1.32;text-wrap:pretty;overflow-wrap:break-word;letter-spacing:0;min-height:9rem}
+#note{min-height:3.1rem;margin:0 0 1rem;text-align:center;font-weight:600;color:var(--soft)}
 #note.bad{color:var(--rec)}#note.good{color:var(--good)}
-details{margin-top:1rem}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-summary::before{content:"+";width:1.2rem}details[open] summary::before{content:"\2212"}
-#formnote{color:var(--rec);font-weight:600;min-height:1.6rem}
-@media (max-width:26rem){.row{grid-template-columns:1fr;gap:0}.controls button{flex:1 1 40%}}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}
+#record{width:8.5rem;height:8.5rem;border:0;border-radius:50%;background:var(--main);color:var(--on-main);font-size:1.3rem;font-weight:700;box-shadow:0 0 0 calc(.35rem + var(--level,0)*1.3rem) color-mix(in srgb,var(--main) 20%,transparent)}
+#record.on{background:var(--rec);color:var(--card);box-shadow:0 0 0 calc(.35rem + var(--level,0)*1.3rem) color-mix(in srgb,var(--rec) 24%,transparent)}
+#record:disabled{opacity:.7}
+details{margin-top:1.1rem;color:var(--soft)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}
+details p{margin:0 0 .5rem}
+#wait{margin:auto;color:var(--soft)}
 </style></head>
 <body><main>
-<header><strong>Vector Azerbaijan</strong><span class="soft" id="who"></span></header>
+<div class="head"><span class="brand">Vector</span><span id="who"></span></div>
 
-<section class="card" id="closed" role="status"><p id="closednote">Açılır...</p></section>
+<p id="wait" role="status" hidden>Açılır...</p>
 
-<section class="card" id="known" hidden>
-  <h1>Bu cihazda artıq yazı var</h1>
-  <p>Onu siz başlamısınızsa, qaldığınız yerdən davam edin.</p>
-  <div class="controls"><button class="main" id="same">Mənəm, davam edirəm</button><button id="new">Mən yeni adamam</button></div>
-</section>
-
-<section class="card" id="mine" hidden>
-  <h1>Bu sizsiniz?</h1>
-  <p id="whose"></p>
-  <p>Link sizin deyilsə, davam etməyin: onun sahibi yazılarınızı dinləyə bilər.</p>
-  <div class="controls"><button class="main" id="yes">Bəli, mənəm</button><button id="no">Xeyr</button></div>
-</section>
-
-<form class="card" id="agreement" hidden novalidate>
-  <h1>Robot Azərbaycan dilində sizin səsinizlə danışsın</h1>
-  <p class="soft">Ekranda cümlə görünür, siz oxuyursunuz. İlk 10 cümlə təxminən 5 dəqiqə çəkir. İstədiyiniz vaxt dayanıb sonra davam edə bilərsiniz.</p>
-  <div class="row">
-    <div class="field"><label for="name">Ad və soyad</label><input type="text" id="name" autocomplete="name" maxlength="80"></div>
-    <div class="field"><label for="age">Yaş</label><input type="number" id="age" inputmode="numeric" min="18" max="100"></div>
-  </div>
-  <fieldset><legend>Cins</legend>
-    <label class="choice"><input type="radio" name="gender" value="female"> Qadın</label><label class="choice"><input type="radio" name="gender" value="male"> Kişi</label>
-  </fieldset>
-  <h2>Razılıq</h2>
-  <div id="text" tabindex="0"></div>
-  <label class="check"><input type="checkbox" id="adult"> <span>Mətni oxudum, razıyam. 18 yaşım tamam olub və bu, öz səsimdir.</span></label>
-  <label class="check"><input type="checkbox" id="own"> <span>Bu, mənim öz cihazımdır. Məni yadda saxla ki, sonra davam edim.</span></label>
-  <p id="formnote" role="alert"></p>
-  <button class="main" id="agree">Yazıya başla</button>
+<form id="start" novalidate>
+  <h1>Səsinizi Vector-a verin</h1>
+  <label for="name">Ad</label><input id="name" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="next">
+  <label for="surname">Soyad</label><input id="surname" autocomplete="family-name" autocapitalize="words" maxlength="40" enterkeyhint="next">
+  <label for="age">Yaş</label><input id="age" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="go">
+  <p id="problem" role="alert"></p>
+  <button id="go">Başla</button>
 </form>
 
-<section class="card" id="studio" hidden>
-  <div class="where"><span id="count"></span><span class="soft" id="minutes"></span></div>
-  <progress id="bar" value="0" aria-label="Yazılmış cümlələr"></progress>
-  <div id="sentence" lang="az"></div>
-  <div class="level" aria-hidden="true"><div id="level"></div></div>
-  <div class="controls">
-    <button class="main" id="record">Yaz</button>
-    <button id="listen">Dinlə</button><button id="back">Əvvəlki</button><button id="next">Növbəti</button>
-  </div>
+<section id="studio" hidden>
+  <div class="top"><strong id="count"></strong><progress id="bar" value="0" aria-label="Bu gün yazılanlar"></progress><button class="plain" id="leave">Çıx</button></div>
+  <p id="whole"></p>
+  <p id="kind"></p>
+  <h1 id="sentence" aria-live="polite"></h1>
+  <p id="clock" role="timer" aria-live="off"></p>
   <p id="note" role="status"></p>
-  <details open><summary>Necə oxumalı</summary>
-    <p>Sakit otaqda oturun, telefon və ya mikrofon ağzınızdan 15-20 sm aralı olsun. "Yaz" düyməsini basın, yarım saniyə susun, cümləni adi və mehriban səslə oxuyun, yenə yarım saniyə susun və "Dayandır" düyməsini basın. Kompüterdə düymə əvəzinə Boşluq klavişini basa bilərsiniz.</p>
-  </details>
-  <details id="later"><summary>Sonra davam etmək</summary>
-    <p>Hər yazı dərhal saxlanır. "Məni yadda saxla" seçmisinizsə, bu cihazda səhifəni yenidən açıb davam edin. Seçməmisinizsə və ya başqa cihaz üçün şəxsi linkinizi köçürüb özünüzə göndərin. Onu başqasına verməyin: linki açan adam yazılarınızı dinləyə bilər.</p>
-    <p><button id="copy">Şəxsi linkimi köçür</button> <button id="other">Bu cihazdan çıx</button></p>
-  </details>
-  <details><summary>Razılığı geri götürmək</summary>
-    <p>Bundan sonra yeni yazı saxlanmır və səsinizlə yeni model öyrədilmir.</p>
-    <p><button id="withdraw">Razılığı geri götür</button></p>
+  <div class="controls">
+    <button class="plain" id="listen" hidden>Dinlə</button>
+    <button id="record" style="grid-column:2">Yaz</button>
+    <button class="plain" id="again" style="grid-column:3" hidden>Yenidən</button>
+  </div>
+  <details><summary>Kömək</summary>
+    <p>Sakit otaqda telefonu ağzınızdan 15-20 sm aralı tutun. Bluetooth qulaqlıq taxmayın. "Yaz" düyməsini basın, cümləni ekranda yazıldığı kimi, adi səslə oxuyun (hesabın nəticəsi bəzən qəsdən səhvdir), sonra "Dayandır" düyməsini basın.</p>
+    <p>Sual çıxanda öz sözlərinizlə cavab verin, 30–60 saniyə bəsdir. Fikirləşmək üçün susmaq olar. Ad, ünvan və başqasının sirrini deməyin.</p>
+    <p>Hər yazı dərhal saxlanır. İstədiyiniz vaxt dayanın, sonra bu telefonda eyni ad, soyad və yaşı yazıb davam edin. Telefonu dəyişəndə əvvəlcə linki göndərən adama yazın.</p>
+    <button class="plain" id="withdraw">Razılığımı geri götürürəm</button>
   </details>
 </section>
-</main><script src="page.js?v=f276ab342443"></script></body></html>
+</main><script src="page.js?v=d514dd1ae18b"></script></body></html>
